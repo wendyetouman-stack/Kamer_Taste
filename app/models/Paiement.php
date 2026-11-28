@@ -26,4 +26,15 @@ class Paiement extends Model
         $st = $this->db->prepare('UPDATE paiement SET statut = ? WHERE id_commande = ?');
         $st->execute([$statut, $idCommande]);
     }
+
+    public function enAttenteAvecReference(int $limite = 5): array
+{
+    $st = $this->db->prepare(
+        "SELECT id_commande, reference_transaction FROM paiement
+         WHERE statut = 'en_attente' AND reference_transaction IS NOT NULL
+         ORDER BY id_paiement DESC LIMIT " . (int) $limite
+    );
+    $st->execute();
+    return $st->fetchAll();
+}
 }

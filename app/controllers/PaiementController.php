@@ -5,6 +5,7 @@ class PaiementController extends Controller
     {
         $transId = trim((string) ($_GET['transId'] ?? ''));
         if ($transId === '') {
+            $this->synchroniser();
             $this->redirect('commande/historique');
         }
 
@@ -21,8 +22,23 @@ class PaiementController extends Controller
             error_log('Fapshi callback : ' . $e->getMessage());
         }
 
-        $this->redirect('commande/historique');
+        $this->redirect('commande/historique'); 
     }
+
+    private function synchroniser(): void
+{
+    try {
+        foreach ($this->model('Paiement')->enAttenteAvecReference() as $p) {
+            $status = Fapshi::paymentStatus((string) $p['reference_transaction']);
+            $statut = Fapshi::normalizeStatus((string) ($status['status'] ?? ''));
+            if ($statut !== null && $statut !== 'en_attente') {
+                $this->model('Paiement')->mettreAJour((int) $p['id_commande'], $statut);
+            }
+        }
+    } catch (Throwable $e) {
+        error_log('Fapshi synchro : ' . $e->getMessage());
+    }
+}
 
     public function webhook(): void
     {
