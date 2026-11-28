@@ -51,6 +51,7 @@ class Fapshi
         $raw = curl_exec($ch);
         if ($raw === false) {
             $message = curl_error($ch);
+            error_log('Fapshi curl: ' . $message);
             curl_close($ch);
             throw new RuntimeException('Connexion à Fapshi impossible : ' . $message);
         }
