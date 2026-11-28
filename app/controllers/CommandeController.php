@@ -168,6 +168,9 @@ class CommandeController extends Controller
                     'Le paiement Mobile Money n’a pas pu être initié. Vérifiez la configuration Fapshi ou choisissez le paiement en espèces.',
                 ], $old);
                 return;
+                } catch (Throwable $e) {
+    error_log('FAPSHI ERREUR: ' . $e->getMessage());
+    // ... le reste de ton code
             }
         }
 
