@@ -15,22 +15,36 @@
             <?= e(APP_NAME) ?>
         <?php endif; ?>
     </a>
-    <nav>
-    <a href="<?= url() ?>">Accueil</a>
-    <a href="<?= url('produit') ?>">La carte</a>
-    <a href="<?= url('commande/historique') ?>">Mes commandes</a>
-    <a href="<?= url('panier') ?>">Panier <span class="badge"><?= Panier::compter() ?></span></a>
+ <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-nav">
+        <span></span><span></span><span></span>
+    </button>
 
-    <?php if (estConnecte()): ?>
-        <a href="<?= url('client/profil') ?>"><?= e(clientConnecte()['prenom']) ?></a>
-        <form method="post" action="<?= url('client/deconnexion') ?>">
-            <?= csrfChamp() ?>
-            <button type="submit" class="lien-bouton">Déconnexion</button>
-        </form>
-    <?php else: ?>
-        <a href="<?= url('client/connexion') ?>">Connexion</a>
-        <a href="<?= url('client/inscription') ?>">Inscription</a>
-    <?php endif; ?>
-</nav>
-</header>
+    <nav id="menu-nav">
+        <a href="<?= url() ?>">Accueil</a>
+        <a href="<?= url('produit') ?>">La carte</a>
+        <a href="<?= url('commande/historique') ?>">Mes commandes</a>
+        <a href="<?= url('panier') ?>">Panier <span class="badge"><?= Panier::compter() ?></span></a>
+
+        <?php if (estConnecte()): ?>
+            <a href="<?= url('client/profil') ?>"><?= e(clientConnecte()['prenom']) ?></a>
+            <form method="post" action="<?= url('client/deconnexion') ?>">
+                <?= csrfChamp() ?>
+                <button type="submit" class="lien-bouton">Déconnexion</button>
+            </form>
+        <?php else: ?>
+            <a href="<?= url('client/connexion') ?>">Connexion</a>
+            <a href="<?= url('client/inscription') ?>">Inscription</a>
+        <?php endif; ?>
+    </nav>
+
+    <script>
+        const burger = document.getElementById('burger');
+        const menu = document.getElementById('menu-nav');
+        burger.addEventListener('click', () => {
+            const ouvert = menu.classList.toggle('ouvert');
+            burger.classList.toggle('ouvert', ouvert);
+            burger.setAttribute('aria-expanded', ouvert);
+        });
+    </script>
+</header>  
 <main>
